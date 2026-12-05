@@ -114,9 +114,9 @@
                    <div class="row justify-content-center">
                       <div class="col-lg-8">
                          <div class="tp-about__section-box text-center mb-40">
-                            <h4 class="inner-section-subtitle">OVER 150K+ CLIENT </h4>
-                            <h3 class="tp-section-title">Accomplish more, Together </h3>
-                            <p>Softuch blog is your knowledge center for everything remote. </p>
+                            <h4 class="inner-section-subtitle">Blog &amp; Guides </h4>
+                            <h3 class="tp-section-title">Ideas To Grow <span>Your Business</span></h3>
+                            <p>Practical guides on websites, software, ERP and digital marketing from the {{ $site->site_name }} team.</p>
                          </div>
                       </div>
                    </div>

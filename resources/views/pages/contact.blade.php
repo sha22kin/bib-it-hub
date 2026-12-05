@@ -57,24 +57,16 @@
              <!-- tp-breadcrumb-header-area-end -->
 
              <!-- tp-contact-area-strat -->
-             <div class="contact-info-area pb-90">
+             <div class="bib-section pb-0">
                 <div class="container">
-                   <div class="row">
+                   <div class="row g-4">
                       @foreach (array_slice($pc->items('contact.offices.items'), 0, 3) as $i => $office)
-                      <div class="col-xl-4 col-lg-4 mb-30">
-                         <div @class(['contact-info-item', 'p-relative' => $i === 1])>
-                            @if ($i === 1 && $pc->text('contact.offices.badge'))
-                            <div class="contact-info-badge">
-                               <span>{{ $pc->text('contact.offices.badge') }}</span>
-                            </div>
-                            @endif
-                            <div class="contact-info-img">
-                               <img src="{{ asset('assets/img/contact/contact-icon-sm-'.($i + 5).'.png') }}" alt="" />
-                            </div>
-                            <div class="contact-info-title-box">
-                               <h5 class="contact-info-title-sm">{{ $office['title'] }}</h5>
-                               <p>{!! $pc->format($office['text']) !!}</p>
-                            </div>
+                      <div class="col-lg-4 col-md-6">
+                         <div @class(['bib-info-card', 'bib-info-card--main' => $i === 1])>
+                            @if ($i === 1 && $pc->text('contact.offices.badge'))<span class="bib-info-card__badge">{{ $pc->text('contact.offices.badge') }}</span>@endif
+                            <span class="bib-info-card__icon"><i class="fas {{ ['fa-headset', 'fa-building', 'fa-globe-asia'][$i] }}"></i></span>
+                            <h5>{{ $office['title'] }}</h5>
+                            <p>{!! $pc->format($office['text']) !!}</p>
                          </div>
                       </div>
                       @endforeach
@@ -105,9 +97,11 @@
                                <p>{{ $pc->html('contact.form.text') }}</p>
                             </div>
                             <div class="contact-form-social-box p-relative">
+                               @if ($site->socials())
                                <div class="contact-form-social-item">
                                   @include('partials.social-links')
                                </div>
+                               @endif
                                <div class="contact-form-section-img">
                                   <img src="{{ asset('assets/img/contact/contact-icon-sm-4.png') }}" alt="" />
                                </div>
@@ -170,52 +164,27 @@
                 </div>
              </div>
 
-             <div class="contact-inner-area pb-130">
+             @if ($site->hasContact())
+             <div class="bib-section pt-0">
                 <div class="container">
-                   <div class="row">
-                      <div class="col-xl-12">
-                         <div class="contact-inner-title-sm-wrap text-center mb-50">
-                            <h4 class="contact-inner-title-sm">{{ $pc->text('contact.direct.title') }}</h4>
-                            <p>{{ $pc->text('contact.direct.text') }}</p>
-                         </div>
-                      </div>
+                   <div class="bib-head text-center">
+                      <h2 class="bib-title">{{ $pc->text('contact.direct.title') }}</h2>
+                      <p class="bib-lead">{{ $pc->text('contact.direct.text') }}</p>
                    </div>
-                   <div class="contact-inner-wrapper">
-                      <div class="row gx-0">
-                         <div class="col-xl-4 col-lg-4">
-                            <div class="contact-inner-item d-flex align-items-center justify-content-center">
-                               <div class="contact-inner-img contact-img-1">
-                                  <img src="{{ asset('assets/img/contact/contact-icon-sm-1.png') }}" alt="" />
-                               </div>
-                               <div class="contact-inner-link">
-                                  <a href="mailto:{{ $site->email }}">{{ $site->email }} </a>
-                               </div>
-                            </div>
-                         </div>
-                         <div class="col-xl-4 col-lg-4">
-                            <div class="contact-inner-item d-flex align-items-center justify-content-center">
-                               <div class="contact-inner-img contact-img-2">
-                                  <img src="{{ asset('assets/img/contact/contact-icon-sm-2.png') }}" alt="" />
-                               </div>
-                               <div class="contact-inner-link">
-                                  <a href="{{ $site->phoneHref() }}">{{ $site->phone }} </a>
-                               </div>
-                            </div>
-                         </div>
-                         <div class="col-xl-4 col-lg-4">
-                            <div class="contact-inner-item d-flex align-items-center justify-content-center">
-                               <div class="contact-inner-img contact-img-3">
-                                  <img src="{{ asset('assets/img/contact/contact-icon-sm-3.png') }}" alt="" />
-                               </div>
-                               <div class="contact-inner-link">
-                                  <a href="{{ $site->map_url ?: '#' }}" target="_blank" rel="noopener">{{ $site->address }} </a>
-                               </div>
-                            </div>
-                         </div>
-                      </div>
+                   <div class="row g-4 justify-content-center">
+                      @if ($site->email)
+                      <div class="col-lg-4 col-md-6"><a class="bib-direct" href="mailto:{{ $site->email }}"><span class="bib-direct__icon"><i class="fas fa-envelope"></i></span><span><small>Email us</small>{{ $site->email }}</span></a></div>
+                      @endif
+                      @if ($site->phone)
+                      <div class="col-lg-4 col-md-6"><a class="bib-direct" href="{{ $site->phoneHref() }}"><span class="bib-direct__icon"><i class="fas fa-phone-alt"></i></span><span><small>Call us</small>{{ $site->phone }}</span></a></div>
+                      @endif
+                      @if ($site->address)
+                      <div class="col-lg-4 col-md-6"><a class="bib-direct" href="{{ $site->map_url ?: '#' }}" @if ($site->map_url) target="_blank" rel="noopener" @endif><span class="bib-direct__icon"><i class="fas fa-map-marker-alt"></i></span><span><small>Visit us</small>{{ $site->address }}</span></a></div>
+                      @endif
                    </div>
-                </div> 
+                </div>
              </div>
+             @endif
              <!-- tp-contact-area-end -->
 
              @include('partials.cta-banner')

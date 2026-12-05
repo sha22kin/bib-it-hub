@@ -20,10 +20,10 @@ class SiteSettings
         'logo_dark' => 'assets/img/logo/logo-black.png',
         'favicon' => 'assets/img/favicon.png',
 
-        'phone' => '+806 (000) 88 99',
-        'email' => 'contact@info.com',
-        'address' => '27 Division St, New York, NY 10002, USA',
-        'map_url' => 'https://www.google.com/maps/@23.506657,90.3443647,7z',
+        'phone' => null,
+        'email' => null,
+        'address' => null,
+        'map_url' => null,
 
         'meta_title' => 'BIB IT HUB — Web, Software & Mobile App Development',
         'meta_description' => 'BIB IT HUB builds websites, custom software, mobile apps and online stores, and grows businesses with SEO and digital marketing.',
@@ -32,13 +32,25 @@ class SiteSettings
         'google_analytics' => null,
         'google_verification' => null,
 
-        'facebook' => 'https://facebook.com',
-        'twitter' => 'https://twitter.com',
-        'instagram' => 'https://instagram.com',
-        'linkedin' => 'https://linkedin.com',
+        'facebook' => null,
+        'twitter' => null,
+        'instagram' => null,
+        'linkedin' => null,
         'youtube' => null,
         'pinterest' => null,
         'dribbble' => null,
+    ];
+
+    /** Old template values that are not real contact details: treated as empty, so they are never shown. */
+    public const PLACEHOLDERS = [
+        'phone' => ['+806 (000) 88 99'],
+        'email' => ['contact@info.com'],
+        'address' => ['27 Division St, New York, NY 10002, USA'],
+        'map_url' => ['https://www.google.com/maps/@23.506657,90.3443647,7z'],
+        'facebook' => ['https://facebook.com', 'https://www.facebook.com'],
+        'twitter' => ['https://twitter.com', 'https://x.com'],
+        'instagram' => ['https://instagram.com', 'https://www.instagram.com'],
+        'linkedin' => ['https://linkedin.com', 'https://www.linkedin.com'],
     ];
 
     /** Image settings: key => default asset path. */
@@ -66,6 +78,11 @@ class SiteSettings
                 $stored = []; // table not migrated yet
             }
             $this->values = array_merge(self::DEFAULTS, array_intersect_key($stored, self::DEFAULTS));
+            foreach (self::PLACEHOLDERS as $key => $fake) {
+                if (in_array(rtrim(trim((string) $this->values[$key]), '/'), $fake, true)) {
+                    $this->values[$key] = null;
+                }
+            }
         }
 
         return $this->values;
@@ -138,6 +155,12 @@ class SiteSettings
     public function ogImageUrl(): ?string
     {
         return $this->fileUrl($this->get('og_image'));
+    }
+
+    /** True when at least one way to reach us (phone, email, address) is filled in. */
+    public function hasContact(): bool
+    {
+        return (bool) ($this->get('phone') || $this->get('email') || $this->get('address'));
     }
 
     /** Link for the phone number: digits and a leading plus only. */

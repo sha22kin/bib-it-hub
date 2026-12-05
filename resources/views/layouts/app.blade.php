@@ -59,6 +59,7 @@
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">@csrf</form>
     @endauth
 @yield('scripts')
+<script src="{{ asset('assets/js/bib.js') }}?v={{ filemtime(public_path('assets/js/bib.js')) }}" defer></script>
  </body>
 
  </html>

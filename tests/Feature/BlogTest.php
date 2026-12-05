@@ -166,7 +166,7 @@ class BlogTest extends TestCase
         $this->get('/blog/designing-the-kids-space-universe')->assertNotFound();
         $this->get('/blog/project-management-at-your-fingertips')->assertNotFound();
         $this->get('/blog/nope')->assertNotFound();
-        $this->get('/blog-details')->assertRedirect('/blog/leveraging-feedback-on-insights');
+        $this->get('/blog-details')->assertRedirect('/blog/'.BlogPost::active()->latestFirst()->value('slug'));
     }
 
     public function test_admin_can_write_edit_and_delete_a_post(): void

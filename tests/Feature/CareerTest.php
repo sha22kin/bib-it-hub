@@ -42,7 +42,7 @@ class CareerTest extends TestCase
     {
         JobOpening::query()->delete();
 
-        $this->get('/career')->assertOk()->assertSee('No open positions right now.');
+        $this->get('/career')->assertOk()->assertSee('No open positions right now')->assertSee('Send Your CV');
         $this->get('/about')->assertOk()->assertDontSee('Join our Growing Team');
         $this->get('/career-details')->assertRedirect('/career');
     }

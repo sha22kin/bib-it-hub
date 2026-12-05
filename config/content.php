@@ -32,13 +32,7 @@ return [
 
         'stats' => ['Numbers', [
             'title' => ['Title', 'text', 'Numbers that show how we work for our clients'],
-            'items' => ['Counters (up to 4)', 'items', [
-                ['number' => '250', 'suffix' => '+', 'label' => "Projects\nDelivered"],
-                ['number' => '98', 'suffix' => '%', 'label' => "Happy\nClients"],
-                ['number' => '24', 'suffix' => '/7', 'label' => "Support\nAvailable"],
-                ['number' => '5', 'suffix' => '+', 'label' => "Years of
-Experience"],
-            ], ['number' => ['Number', 'text'], 'suffix' => ['After number (+, %)', 'text'], 'label' => ['Label (2 lines)', 'textarea']]],
+            'items' => ['Counters (up to 4) — leave empty to show live numbers (products, services, ERP modules, technologies)', 'items', [], ['number' => ['Number', 'text'], 'suffix' => ['After number (+, %)', 'text'], 'label' => ['Label (2 lines)', 'textarea']]],
         ]],
 
         'services' => ['Services section', [
@@ -110,11 +104,6 @@ Experience"],
             'title' => ['Title (2 lines)', 'title', "About\n{site}"],
         ]],
 
-        'brands' => ['Client logos', [
-            'title' => ['Title', 'text', 'Trusted by Growing Businesses'],
-            'text' => ['Text', 'text', 'Startups, shops, schools and companies rely on {site} every day'],
-        ]],
-
         'company' => ['About the company', [
             'subtitle' => ['Small title', 'text', 'About the Company'],
             'title' => ['Title', 'title', "{site} is Made\nFor Your Growth."],
@@ -125,11 +114,7 @@ Experience"],
             ])],
             'video_url' => ['Video link (YouTube, optional)', 'text', ''],
             'video_label' => ['Video button text', 'text', 'Watch Our Story'],
-            'stats' => ['Numbers (3)', 'items', [
-                ['top' => 'Completed', 'number' => '250', 'suffix' => '+', 'label' => 'Projects'],
-                ['top' => 'Happy', 'number' => '180', 'suffix' => '+', 'label' => 'Clients'],
-                ['top' => 'Experience', 'number' => '5', 'suffix' => '+', 'label' => 'Years'],
-            ], ['top' => ['Small label', 'text'], 'number' => ['Number', 'text'], 'suffix' => ['After number', 'text'], 'label' => ['Label', 'text']]],
+            'stats' => ['Numbers (3) — leave empty to show live numbers', 'items', [], ['top' => ['Small label', 'text'], 'number' => ['Number', 'text'], 'suffix' => ['After number', 'text'], 'label' => ['Label', 'text']]],
         ]],
 
         'mission' => ['Our mission', [

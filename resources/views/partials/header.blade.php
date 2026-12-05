@@ -37,7 +37,7 @@
                      <a href="{{ route('about') }}">About </a>
                      <ul class="submenu">
                         <li><a href="{{ route('about') }}">About Us </a></li>
-                        <li><a href="{{ route('team') }}">Team </a></li>
+                        @if (\App\Models\TeamMember::active()->exists())<li><a href="{{ route('team') }}">Team </a></li>@endif
                      </ul>
                   </li>
                   <li{!! request()->routeIs('blog', 'blog.show') ? ' class="active"' : '' !!}><a href="{{ route('blog') }}">Blog </a></li>

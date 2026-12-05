@@ -78,132 +78,45 @@
              </div>
              <!-- tp-service-area-end -->
 
-             <!-- tp-card-area-start -->
-             <div class="tp-card-area tp-card-space pt-100 pb-175">
+             <!-- one team -->
+             <section class="bib-section bib-section--soft">
                 <div class="container">
-                   <div class="row">
-                      <div class="col-xl-6 col-lg-6 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".3s">
-                         <div class="tp-card-thumb-wrapper p-relative">
-                            <div class="tp-card-main-img">
-                               <img src="{{ asset('assets/img/card/card-bg.png') }}" alt="" />
-                            </div>
-                            <div class="tp-card-img-1">
-                               <img src="{{ asset('assets/img/card/card-shape-1.png') }}" alt="" />
-                            </div>
-                            <div class="tp-card-img-2 d-none d-sm-block">
-                               <img src="{{ asset('assets/img/card/card-img-1.png') }}" alt="" />
-                            </div>
-                            <div class="tp-card-img-3 d-none d-sm-block">
-                               <img src="{{ asset('assets/img/card/card-img-2.png') }}" alt="" />
-                            </div>
-                            <div class="tp-card-img-4 d-none d-sm-block">
-                               <img src="{{ asset('assets/img/card/card-img-3.png') }}" alt="" />
-                            </div>
-                            <div class="tp-card-img-5">
-                               <img src="{{ asset('assets/img/card/card-img-4.png') }}" alt="" />
-                            </div>
-                         </div>
+                   <div class="row align-items-center g-5">
+                      <div class="col-lg-6">
+                         <img class="bib-split__img" src="{{ asset('assets/img/bib/about.png') }}" alt="" loading="lazy" />
                       </div>
-                      <div class="col-xl-6 col-lg-6 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".5s">
-                         <div class="tp-card-title-box">
-                            <h3 class="tp-section-title pb-15">{{ $pc->text('service.block_1.title') }}</h3>
-                            <p>{{ $pc->text('service.block_1.text') }}</p>
-                               <a class="tp-btn-inner tp-btn-hover alt-color-black" href="{{ route('contact') }}">
-                                  <span>{{ $pc->text('service.block_1.button') }}</span>
-                                  <b></b>
-                               </a>
-                         </div>
+                      <div class="col-lg-6">
+                         <span class="bib-tag">One Team</span>
+                         <h2 class="bib-title">{{ $pc->text('service.block_1.title') }}</h2>
+                         <p class="bib-text">{{ $pc->text('service.block_1.text') }}</p>
+                         @if ($pc->text('service.block_1.button'))<a class="bib-btn" href="{{ route('contact') }}">{{ $pc->text('service.block_1.button') }}</a>@endif
                       </div>
                    </div>
                 </div>
-             </div>
-             <!-- tp-card-area-end -->
+             </section>
 
-             <!-- tp-sales-area-start -->
-             <div class="tp-sales-area tp-sales-space">
+             <!-- quality -->
+             <section class="bib-section">
                 <div class="container">
-                   <div class="row align-items-center">
-                      <div class="col-xl-6 col-lg-6 order-1 order-md-1 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".3s">
-                         <div class="tp-sales-section-box pb-20">
-                            <h3 class="tp-section-title pb-15">{{ $pc->text('service.block_2.title') }}</h3>
-                            <p>{{ $pc->text('service.block_2.text') }}</p>
-                         </div>
-                         <div class="tp-sales-feature">
-                            <ul>
-                               @foreach (array_slice($pc->lines('service.block_2.points'), 0, 3) as $i => $point)
-                               <li class="{{ ['yellow-1', 'purple-2', 'green-3'][$i] }}"><span><i class="far fa-check"></i>  <em>{{ $point }}</em></span></li>
-                               @endforeach
-                            </ul>
-                         </div>
+                   <div class="row align-items-center g-5">
+                      <div class="col-lg-6 order-2 order-lg-1">
+                         <span class="bib-tag">Our Promise</span>
+                         <h2 class="bib-title">{{ $pc->text('service.block_2.title') }}</h2>
+                         <p class="bib-text">{{ $pc->text('service.block_2.text') }}</p>
+                         <ul class="bib-checks">
+                            @foreach ($pc->lines('service.block_2.points') as $point)<li><i class="fas fa-check"></i>{{ $point }}</li>@endforeach
+                         </ul>
                       </div>
-                      <div class="col-xl-6 col-lg-6 order-0 order-md-2 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".5s">
-                         <div class="tp-sales-img-wrapper p-relative text-end">
-                            <div class="tp-sales-main-thumb">
-                               <img src="{{ asset('assets/img/card/sale-1.png') }}" alt="" />
-                            </div>
-                            <div class="tp-sales-sub-img-1">
-                               <img src="{{ asset('assets/img/card/sale-2.png') }}" alt="" />
-                            </div>
-                            <div class="tp-sales-sub-img-2 d-none d-sm-block">
-                               <img src="{{ asset('assets/img/card/sale-3.png') }}" alt="" />
-                            </div>
-                         </div>
+                      <div class="col-lg-6 order-1 order-lg-2">
+                         <img class="bib-split__img" src="{{ asset('assets/img/bib/process.png') }}" alt="" loading="lazy" />
                       </div>
                    </div>
                 </div>
-             </div>
-             <!-- tp-sales-area-end -->
+             </section>
 
              @include('partials.testimonials', ['heading' => 'home.testimonials'])
 
-             <!-- tp-faq-area-start -->
-             <div class="tp-faq-area pt-140 pb-120">
-                <div class="container">
-                   <div class="row">
-                      <div class="col-xl-6 col-lg-6 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".3s">
-                         <div class="tp-faq-left-wrapper p-relative">
-                            <div class="tp-faq-section-box tp-inner-font tp-inner-faq-box pb-20">
-                               <h4 class="inner-section-subtitle">{{ $pc->text('service.faq.subtitle') }}</h4>
-                               <h3 class="tp-section-title">{{ $pc->text('service.faq.title') }}</h3>
-                               <p>{{ $pc->text('service.faq.text') }}</p>
-                            </div>
-                            <div class="tp-faq-btn">
-                               <a class="tp-btn-inner tp-btn-hover alt-color-black" href="{{ route('contact') }}">
-                                  <span>{{ $pc->text('service.faq.button') }}</span>
-                                  <b></b>
-                               </a>
-                            </div>
-                            <div class="tp-faq-img">
-                               <img src="{{ asset('assets/img/faq/faq-1.png') }}" alt="" />
-                            </div>
-                            <div class="tp-faq-border-shape d-none">
-                               <img src="{{ asset('assets/img/faq/faq-border-shape.png') }}" alt="" />
-                            </div>
-                         </div>
-                      </div>
-                      <div class="col-xl-6 col-lg-6 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".5s">
-                         <div class="tp-custom-accordion">
-                            <div class="accordion tp-inner-font" id="accordionExample">
-                               @foreach ($pc->items('service.faq.items') as $i => $faq)
-                               <div @class(['accordion-items', 'tp-faq-active' => $i === 0])>
-                                  <h2 class="accordion-header" id="faq-head-{{ $i }}">
-                                     <button @class(['accordion-buttons', 'collapsed' => $i > 0]) type="button" data-bs-toggle="collapse" data-bs-target="#faq-{{ $i }}" aria-expanded="{{ $i ? 'false' : 'true' }}" aria-controls="faq-{{ $i }}">
-                                       {{ $faq['question'] }}
-                                        <span class="accordion-btn"></span>
-                                     </button>
-                                  </h2>
-                                  <div id="faq-{{ $i }}" @class(['accordion-collapse', 'collapse', 'show' => $i === 0]) aria-labelledby="faq-head-{{ $i }}" data-bs-parent="#accordionExample">
-                                     <div class="accordion-body">{{ $faq['answer'] }}</div>
-                                  </div>
-                               </div>
-                               @endforeach
-                            </div>
-                         </div>
-                      </div>
-                   </div>
-                </div>
-             </div>
-             <!-- tp-faq-area-end -->
+             @include('partials.faq', ['class' => 'bib-section--soft'])
 
              @include('partials.cta-banner')
 

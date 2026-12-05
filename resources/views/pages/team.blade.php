@@ -59,9 +59,19 @@
                    </div>
                 </div>
                 <div class="row">
-                   @foreach ($members as $member)
+                   @forelse ($members as $member)
                       @include('partials.team-card', ['about' => false])
-                   @endforeach
+                   @empty
+                      <div class="col-12">
+                         <div class="bib-empty">
+                            <span class="bib-empty__icon"><i class="fas fa-users"></i></span>
+                            <h3>Team profiles are coming soon</h3>
+                            <p>Our designers, developers and marketers will be introduced here shortly. Meanwhile, talk to us about your project — or join the team.</p>
+                            <a class="bib-btn" href="{{ route('contact') }}">Talk to Our Team</a>
+                            <a class="bib-btn bib-btn--ghost" href="{{ route('career') }}">See Careers</a>
+                         </div>
+                      </div>
+                   @endforelse
                 </div>
              </div>
           </div>

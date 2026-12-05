@@ -1,5 +1,5 @@
 {{-- Client reviews slider (Home, Services). Texts: Admin → Page content. --}}
-@php $reviews = $pc->items('shared.testimonials.items'); @endphp
+@php $reviews = $pc->reviews(); @endphp
 @if ($reviews)
 <!-- tp-testimonial-area-start -->
 <div class="tp-testimonial-area pt-130 pb-130 fix" data-background="{{ asset('assets/img/testimonial/testi-bg-5-1.jpg') }}">

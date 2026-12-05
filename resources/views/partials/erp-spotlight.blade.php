@@ -18,11 +18,14 @@
             @if ($erp->tagline)<p class="bib-erp__tagline">{{ $erp->tagline }}</p>@endif
             @if ($erp->summary)<p class="bib-erp__text">{{ $erp->summary }}</p>@endif
             @if ($erpFeatures->isNotEmpty())
-               <ul class="bib-erp__features">
-                  @foreach ($erpFeatures as $feature)
-                     <li><i class="fas fa-check"></i><span>{{ $feature['title'] ?? '' }}</span></li>
-                  @endforeach
-               </ul>
+               <div class="bib-erp__explorer" data-explorer>
+                  <ul class="bib-erp__features">
+                     @foreach ($erpFeatures as $feature)
+                        <li><button type="button" @class(['active' => $loop->first]) data-text="{{ $feature['text'] ?? '' }}"><i class="fas fa-check"></i><span>{{ $feature['title'] ?? '' }}</span></button></li>
+                     @endforeach
+                  </ul>
+                  <p class="bib-erp__detail" aria-live="polite"><i class="fas fa-info-circle"></i> <span>{{ $erpFeatures->first()['text'] ?? '' }}</span></p>
+               </div>
             @endif
             <div class="bib-erp__actions">
                <a class="bib-btn bib-btn--white" href="{{ route('products.show', $erp) }}">Explore {{ $erp->name }}</a>

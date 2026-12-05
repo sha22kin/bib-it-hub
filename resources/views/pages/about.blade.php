@@ -56,73 +56,7 @@
              <!-- tp-breadcrumb-header-area-end -->
 
 
-             <!--ab-brand-area-start -->
-             <div class="ab-brand-area">
-                <div class="container">
-                   <div class="ab-brand-border-bottom pb-90">
-                      <div class="row">
-                         <div class="col-12">
-                            <div class="ab-brand-section-box text-center mb-50">
-                               <h4 class="ab-brand-title">{{ $pc->text('about.brands.title') }}</h4>
-                               <p>{{ $pc->text('about.brands.text') }}</p>
-                            </div>
-                         </div>
-                      </div>
-                      <div class="row justify-content-center">
-                         <div class="col-xl-10">
-                            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 justify-content-center">
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".2s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-1.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".4s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-2.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".6s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-3.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".8s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-4.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".9s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-5.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay="1s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-6.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay="1.1s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-7.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay="1.2s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-8.png') }}" alt="" />
-                                  </div>
-                               </div>
-                               <div class="col wow tpfadeUp" data-wow-duration=".9s" data-wow-delay="1.3s">
-                                  <div class="ab-brand-item mb-25">
-                                     <img src="{{ asset('assets/img/brand/brand-inner-9.png') }}" alt="" />
-                                  </div>
-                               </div>
-                            </div>
-                         </div>
-                      </div>
-                   </div>
-                </div>
-             </div>
-             <!--ab-brand-area-end -->
+             @include('partials.industries', ['mode' => 'grid'])
 
              <!--ab-company-area-start -->
              <div class="ab-company-area pt-105 pb-100">
@@ -155,7 +89,7 @@
                       </div>
                       <div class="col-xl-8">
                          <div class="row">
-                            @foreach (array_slice($pc->items('about.company.stats'), 0, 3) as $i => $stat)
+                            @foreach (array_slice($pc->items('about.company.stats') ?: \App\Support\SiteFacts::all(), 0, 3) as $i => $stat)
                             <div class="col-md-4 col-sm-4 mb-40">
                                <div @class(['ab-company-fun-fact-wrap d-flex', 'justify-content-start' => $i === 0, 'justify-content-md-center justify-content-left' => $i > 0, 'ab-company-border-none' => $loop->last])>
                                   <div class="ab-company-fun-fact">
@@ -312,11 +246,9 @@
                          </div>
                       </div>
                    </div>
-                   @forelse ($jobs as $job)
+                   @foreach ($jobs as $job)
                       @include('partials.job-post')
-                   @empty
-                      <p class="text-center">No open positions right now.</p>
-                   @endforelse
+                   @endforeach
                 </div>
              </div>
              @endif

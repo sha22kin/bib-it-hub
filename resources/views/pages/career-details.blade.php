@@ -278,8 +278,7 @@
                       <div class="col-xl-12">
                          <div class="job-section-box text-center mb-40">
                             <h3 class="tp-section-title">Open Positions </h3>
-                            <p>Borem ipsum dolor sit amet, consectetur adipiscing elit. Nulla scelerisque tristique  <br />
-                              Et amet risus enim molestie sit purus sit. </p>
+                            <p>More roles where you can grow with {{ $site->site_name }}.</p>
                          </div>
                       </div>
                    </div>

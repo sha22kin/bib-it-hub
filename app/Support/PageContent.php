@@ -83,6 +83,15 @@ class PageContent
     }
 
     /** "items" field: list of rows with {site} filled in. */
+    /** Client reviews without the "Sample Client" placeholders, so only real reviews are shown. */
+    public function reviews(): array
+    {
+        return array_values(array_filter(
+            $this->items('shared.testimonials.items'),
+            fn (array $r) => trim((string) ($r['name'] ?? '')) !== '' && trim((string) ($r['name'] ?? '')) !== 'Sample Client',
+        ));
+    }
+
     public function items(string $key): array
     {
         $rows = $this->raw($key);
