@@ -817,3 +817,8 @@ main .tp-service-area { padding-top: 0 !important; }
 .product-card__hot { background: var(--bib-primary); color: #fff; }
 .bib-erp__tagline, .bib-erp__modules-label { color: #C9C3FF !important; }
 .bib-erp__ghost i, .bib-erp__ghost:hover, .bib-erp-card__more { color: #C9C3FF; }
+
+/* service sidebar: readable active item, no stretching */
+.sv-details-category-list ul li, .sv-details-category-list ul li.active, .sv-details-category-list ul li:hover { transform: none !important; box-shadow: none; background: transparent; }
+.sv-details-category-list ul li.active a, .sv-details-category-list ul li.active a i,
+.sv-details-category-list ul li a:hover, .sv-details-category-list ul li a:hover i { color: #fff !important; }
