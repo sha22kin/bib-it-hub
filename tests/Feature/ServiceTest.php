@@ -68,7 +68,8 @@ class ServiceTest extends TestCase
 
     public function test_service_is_in_main_menu(): void
     {
-        $this->get('/about')->assertSee('<li><a href="'.route('service').'">Service </a></li>', false);
+        $this->get('/about')->assertSee('<a href="'.route('service').'">Services </a>', false)
+            ->assertSee('<li><a href="'.route('service.show', 'seo-services').'">SEO Services </a></li>', false); // dropdown
     }
 
     public function test_admin_can_add_edit_and_delete_a_service(): void

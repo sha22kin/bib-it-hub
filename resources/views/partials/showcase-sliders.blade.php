@@ -16,16 +16,12 @@
 @endphp
 @if ($productSet->isNotEmpty() || $serviceSet->isNotEmpty())
 <!-- showcase-sliders-start -->
-<div class="showcase-area pt-120 pb-80">
+<div class="showcase-area bib-section pb-60">
    <div class="container">
-      <div class="row">
-         <div class="col-12">
-            <div class="tp-team-section-box text-center mb-50">
-               <h5 class="inner-section-subtitle pb-10">{{ $pc->text('home.showcase.subtitle') }}</h5>
-               <h3 class="tp-section-title mb-15 text-black">{{ $pc->html('home.showcase.title') }}</h3>
-               @if ($pc->text('home.showcase.text'))<p class="product-area__text">{{ $pc->text('home.showcase.text') }}</p>@endif
-            </div>
-         </div>
+      <div class="bib-head text-center">
+         <span class="bib-tag">{{ $pc->text('home.showcase.subtitle') }}</span>
+         <h2 class="bib-title">{{ $pc->html('home.showcase.title') }}</h2>
+         @if ($pc->text('home.showcase.text'))<p class="bib-lead">{{ $pc->text('home.showcase.text') }}</p>@endif
       </div>
    </div>
 

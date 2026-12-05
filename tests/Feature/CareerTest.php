@@ -72,7 +72,7 @@ class CareerTest extends TestCase
         $menu = substr($html, strpos($html, 'id="mobile-menu"'), 3000);
 
         $this->assertStringNotContainsString(route('career'), substr($menu, 0, strpos($menu, '</nav>')));
-        $this->assertStringContainsString('<a href="'.route('career').'">Careers </a>', $html);
+        $this->assertStringContainsString('<a href="'.route('career').'">Careers</a>', substr($html, strpos($html, '<footer')));
     }
 
     public function test_admin_can_add_edit_and_delete_a_job(): void

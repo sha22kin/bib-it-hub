@@ -26,7 +26,7 @@ class PageContentTest extends TestCase
 
         $this->get('/')->assertOk()
             ->assertSee('Websites, custom software, mobile apps')
-            ->assertSee('<span class="child-1 p-relative">Digital', false) // first [word] gets the underline
+            ->assertSee('Smart <span>Digital</span>', false)              // [word] gets the highlight colour
             ->assertSee('Website Development')                              // first services from the database
             ->assertSee('Simple <span>Process</span>, Strong Results', false)
             ->assertDontSee('{site}');
@@ -53,13 +53,13 @@ class PageContentTest extends TestCase
 
         $this->get('/')->assertSee('Welcome to '.app(\App\Support\SiteSettings::class)->site_name)
             ->assertSee('&lt;b&gt;x&lt;/b&gt;', false)           // HTML is escaped
-            ->assertSee('<h4>7 <span>+</span></h4>', false)
-            ->assertSee('Big <br />Wins', false)
+            ->assertSee('<span class="bib-stat__num">7+</span>', false)
+            ->assertSee('Big Wins')
             ->assertDontSee('Our Services</a>', false);          // empty button hidden
 
         $this->post('/admin/content/home/hero/reset')->assertRedirect('/admin/content/home');
         $this->get('/')->assertSee('Websites, custom software, mobile apps');
-        $this->get('/')->assertSee('<h4>7 <span>+</span></h4>', false); // other sections kept
+        $this->get('/')->assertSee('<span class="bib-stat__num">7+</span>', false); // other sections kept
     }
 
     public function test_testimonials_and_faq_lists_are_editable(): void

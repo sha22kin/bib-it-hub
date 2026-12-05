@@ -18,7 +18,8 @@ return [
     'home' => ['Home page', 'fa-home', [
 
         'hero' => ['Hero (top banner)', [
-            'title' => ['Title (4 lines; first [word] gets the underline)', 'title', "We Build\nSmart [Digital]\n[Solutions] For\nYour Business"],
+            'subtitle' => ['Small title above', 'text', 'Software & IT Company'],
+            'title' => ['Title ([word] = purple)', 'title', "We Build\nSmart [Digital]\n[Solutions] For\nYour Business"],
             'text' => ['Text', 'textarea', "Websites, custom software, mobile apps and digital marketing — planned, built and supported by one dedicated team. {site} turns your idea into a product your customers love."],
             'button_1' => ['Main button', 'text', 'Get a Free Quote'],
             'button_2' => ['Second button', 'text', 'Our Services'],
@@ -31,17 +32,19 @@ return [
 
         'stats' => ['Numbers', [
             'title' => ['Title', 'text', 'Numbers that show how we work for our clients'],
-            'items' => ['Counters (3)', 'items', [
+            'items' => ['Counters (up to 4)', 'items', [
                 ['number' => '250', 'suffix' => '+', 'label' => "Projects\nDelivered"],
                 ['number' => '98', 'suffix' => '%', 'label' => "Happy\nClients"],
                 ['number' => '24', 'suffix' => '/7', 'label' => "Support\nAvailable"],
+                ['number' => '5', 'suffix' => '+', 'label' => "Years of
+Experience"],
             ], ['number' => ['Number', 'text'], 'suffix' => ['After number (+, %)', 'text'], 'label' => ['Label (2 lines)', 'textarea']]],
         ]],
 
         'services' => ['Services section', [
             'subtitle' => ['Small title', 'text', 'What We Offer'],
             'title' => ['Title', 'title', "Complete\nIT Solutions\n[Under One]\n[Roof]"],
-            'text' => ['Text', 'textarea', 'From a simple business website to a full ERP system, we design, develop and maintain the technology your business runs on. The cards show your first four services.'],
+            'text' => ['Text', 'textarea', 'From a simple business website to a full ERP system, we design, develop and maintain the technology your business runs on.'],
             'button' => ['Button', 'text', 'All Services'],
         ]],
 

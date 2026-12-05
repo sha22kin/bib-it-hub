@@ -1,21 +1,20 @@
-{{-- "Ready to grow?" banner (About, Services, Contact). Texts: Admin → Page content → Shared blocks. --}}
+{{-- "Ready to grow?" band shown above the footer. Texts: Admin → Page content → Shared blocks. --}}
 <!-- tp-cta-area-start -->
-<div class="tp-cta-area p-relative">
-   <div class="tp-cta-grey-bg grey-bg-2"></div>
+<section class="bib-cta">
    <div class="container">
-      <div class="row">
-         <div class="col-12">
-            <div class="tp-cta-bg" data-background="{{ asset('assets/img/cta/cta-bg.jpg') }}">
-               <div class="tp-cta-content tp-inner-font text-center">
-                  <h3 class="tp-section-title text-white">{{ $pc->text('shared.cta.title') }}</h3>
-                  <p>{{ $pc->html('shared.cta.text') }}</p>
-                  @if ($pc->text('shared.cta.button'))
-                     <a class="tp-btn-inner white-bg text-black" href="{{ route('contact') }}">{{ $pc->text('shared.cta.button') }}</a>
-                  @endif
-               </div>
-            </div>
+      <div class="row align-items-center g-4">
+         <div class="col-lg-5 d-none d-lg-block">
+            <img class="bib-cta__img" src="{{ asset('assets/img/bib/contact.png') }}" alt="" loading="lazy" />
+         </div>
+         <div class="col-lg-7">
+            <span class="bib-tag">Let's talk</span>
+            <h3 class="bib-title">{{ $pc->text('shared.cta.title') }}</h3>
+            <p class="bib-cta__text">{{ $pc->html('shared.cta.text') }}</p>
+            @if ($pc->text('shared.cta.button'))
+               <a class="bib-btn" href="{{ route('contact') }}">{{ $pc->text('shared.cta.button') }}</a>
+            @endif
          </div>
       </div>
    </div>
-</div>
+</section>
 <!-- tp-cta-area-end -->
