@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# BIB IT HUB — lets the site run when the whole project is uploaded into the
+# web root (public_html) or ANY sub-folder: every request is served from /public,
+# and the code, .env, vendor, storage etc. can never be opened from the browser.
+# (Best setup is still pointing the domain's document root to /public.)
+# ---------------------------------------------------------------------------
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php index.html
+
+# Never serve hidden files (.env, .git, .htaccess …) or project files — even if mod_rewrite is off.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)^(artisan|composer\.(json|lock|phar)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|readme\.md|.+\.(env|log|sql|sqlite|bak|old|swp|zip|tar|gz|rar|7z|sh|ya?ml|lock|dist))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # SSL certificate checks (cPanel AutoSSL / Let's Encrypt) use /.well-known/
+    RewriteRule ^\.well-known/ - [L]
+
+    # Any other hidden path (/.git/, /.env …) is forbidden
+    RewriteRule (^|/)\. - [F,L]
+
+    # Drop a trailing slash before forwarding, so "/public" never shows in the address bar
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^(.+)/$ %1 [L,R=301]
+
+    # Everything else is served from the public folder
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Without mod_rewrite the application folders would be exposed — block everything.
+    Require all denied
+</IfModule>
