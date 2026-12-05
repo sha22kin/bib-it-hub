@@ -108,19 +108,31 @@ class SiteSettings
         return str_starts_with($path, 'assets/') ? asset($path) : asset('storage/'.$path);
     }
 
+    /** Saved image path, or the built-in default when the uploaded file is missing (e.g. not copied to the server). */
+    private function existing(string $key): string
+    {
+        $path = (string) $this->get($key, self::DEFAULTS[$key]);
+
+        if (! str_starts_with($path, 'assets/') && ! \Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            return self::DEFAULTS[$key];
+        }
+
+        return $path;
+    }
+
     public function logoLight(): string
     {
-        return $this->fileUrl($this->get('logo_light', self::DEFAULTS['logo_light']));
+        return $this->fileUrl($this->existing('logo_light'));
     }
 
     public function logoDark(): string
     {
-        return $this->fileUrl($this->get('logo_dark', self::DEFAULTS['logo_dark']));
+        return $this->fileUrl($this->existing('logo_dark'));
     }
 
     public function faviconUrl(): string
     {
-        return $this->fileUrl($this->get('favicon', self::DEFAULTS['favicon']));
+        return $this->fileUrl($this->existing('favicon'));
     }
 
     public function ogImageUrl(): ?string

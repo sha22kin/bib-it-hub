@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false, // private files (CVs) are only downloaded through the admin panel
             'throw' => false,
             'report' => false,
         ],

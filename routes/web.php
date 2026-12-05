@@ -104,3 +104,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
     Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
 });
+
+// Uploaded files when the public/storage link is missing (many shared hosts don't allow
+// `php artisan storage:link`). With the link in place the web server serves them directly.
+Route::get('storage/{path}', function (string $path) {
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_unless(! str_contains($path, '..') && $disk->exists($path), 404);
+
+    return $disk->response($path, null, ['Cache-Control' => 'public, max-age=604800']);
+})->where('path', '.*')->name('storage.fallback');
