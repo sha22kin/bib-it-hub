@@ -6,6 +6,29 @@
 
 return [
     [
+        'name' => 'Garments ERP',
+        'category' => 'Garments ERP',
+        'is_featured' => true,
+        'tagline' => 'Complete ERP for garments & textile factories',
+        'summary' => 'Buyer orders, costing, merchandising, store, cutting, sewing, finishing, shipment, commercial (LC/BTB), HR & payroll and accounts — in one system built for RMG factories.',
+        'image' => 'assets/img/products/garments-erp.jpg',
+        'gallery_1' => 'assets/img/products/garments-erp-2.jpg',
+        'gallery_2' => 'assets/img/products/garments-erp-3.jpg',
+        'overview' => "Garments ERP is built for the way readymade garment (RMG) factories really work. From the moment a buyer order arrives to the day the shipment leaves the port, every step — merchandising, costing, sampling, fabric and trims store, cutting, sewing, finishing, inspection and shipment — is tracked in one place.\n\nMerchandisers see order status and material position in seconds, production managers see line-wise hourly output and efficiency, the commercial team manages export LC, BTB LC and documents, and the owner sees orders, production, stock and cash flow on one live dashboard — even from a mobile phone.\n\nHR & payroll handles worker attendance from fingerprint or face devices, piece-rate and overtime wages, leave and compliance reports. Accounts are posted automatically, so month-end closing takes hours instead of days.\n\nWe set it up to match your factory's process, migrate your existing data, train your team floor by floor and stay with you with on-site and online support.",
+        'features' => [
+            ['title' => 'Order & Merchandising', 'text' => 'Buyer, style and PO management with TNA (time & action) calendar and approval flow.'],
+            ['title' => 'Costing & BOM', 'text' => 'Pre-costing, CM calculation, fabric/trims consumption and budget vs actual.'],
+            ['title' => 'Fabric & Trims Store', 'text' => 'Yarn, fabric and accessories receive, issue, stock and reorder alerts.'],
+            ['title' => 'Production Tracking', 'text' => 'Cutting, sewing and finishing output — line-wise, hourly, with efficiency and WIP.'],
+            ['title' => 'Commercial & LC', 'text' => 'PI, export LC, BTB LC, UD/EXP and shipping documents in one place.'],
+            ['title' => 'HR, Payroll & Compliance', 'text' => 'Attendance device integration, piece-rate & OT wages, leave and compliance reports.'],
+            ['title' => 'Accounts & Finance', 'text' => 'Automatic vouchers, buyer/supplier ledgers, cash flow, P&L and balance sheet.'],
+            ['title' => 'Owner Dashboard (Mobile)', 'text' => 'Orders, production, shipment, stock and cash position — live, from anywhere.'],
+        ],
+        'modules' => ['Merchandising & Orders', 'TNA Calendar', 'Costing & BOM', 'Sampling', 'Fabric & Trims Store', 'Cutting', 'Sewing Line Production', 'Finishing & Packing', 'Quality Control', 'Shipment & Export', 'Commercial (LC / BTB)', 'HR & Payroll', 'Accounts & Finance', 'Reports & Dashboard'],
+        'ideal_for' => ['Knit & woven garment factories', 'Sweater & denim units', 'Buying houses', 'Textile, spinning & dyeing mills', 'Accessories & packaging factories'],
+    ],
+    [
         'name' => 'Smart ERP',
         'category' => 'ERP',
         'tagline' => 'Run your whole business from one dashboard',

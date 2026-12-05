@@ -108,6 +108,10 @@
                             <span>Show on site</span>
                             <input type="checkbox" name="is_active" value="1" class="switch" @checked(old('is_active', $product->is_active)) />
                         </label>
+                        <label class="switch-row" title="Highlighted across the whole site (header, home, footer, banners). Only one product is featured.">
+                            <span>Featured (highlight)</span>
+                            <input type="checkbox" name="is_featured" value="1" class="switch" @checked(old('is_featured', $product->is_featured)) />
+                        </label>
                         <label class="field">
                             <span>Order</span>
                             <input type="number" name="sort_order" min="0" value="{{ old('sort_order', $product->sort_order) }}" />

@@ -85,6 +85,7 @@ class ProductController extends Controller
             $data[$list] = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($data[$list] ?? ''))), 'strlen'));
         }
         $data['is_active'] = $request->boolean('is_active');
+        $data['is_featured'] = $request->boolean('is_featured');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
 
         foreach (Product::IMAGES as $field) {

@@ -76,7 +76,43 @@ class ProductTest extends TestCase
 
     public function test_products_are_in_the_menu(): void
     {
-        $this->get('/')->assertSee('<li><a href="'.route('products').'">Products </a></li>', false);
+        $this->get('/')
+            ->assertSee('<a href="'.route('products').'">Products </a>', false)
+            ->assertSee('<a href="'.route('products.show', 'garments-erp').'">Garments ERP<span class="bib-hot">Hot</span>', false);
+    }
+
+    public function test_garments_erp_is_the_featured_product_and_is_highlighted_everywhere(): void
+    {
+        $erp = Product::where('slug', 'garments-erp')->firstOrFail();
+        $this->assertTrue($erp->is_featured);
+        $this->assertSame(1, Product::featured()->count());
+        $this->assertTrue(Product::active()->ordered()->first()->is($erp));
+
+        // home: hero chip + spotlight band
+        $this->get('/')->assertOk()
+            ->assertSee('class="bib-hero__chip"', false)
+            ->assertSee('id="featured-product"', false);
+        // products page: spotlight once + featured card ribbon
+        $html = $this->get('/products')->assertOk()->assertSee('product-card--featured', false)->getContent();
+        $this->assertSame(1, substr_count($html, 'id="featured-product"'));
+        // other inner pages: spotlight above the CTA; not on its own details page
+        $this->get('/products/smart-erp')->assertSee('id="featured-product"', false);
+        $this->get('/products/garments-erp')->assertOk()->assertSee('Sewing Line Production')->assertDontSee('id="featured-product"', false);
+        $this->get('/project')->assertSee('id="featured-product"', false);
+    }
+
+    public function test_featuring_a_product_unfeatures_the_others(): void
+    {
+        Product::where('slug', 'smart-crm')->firstOrFail()->update(['is_featured' => true]);
+
+        $this->assertSame(['smart-crm'], Product::featured()->pluck('slug')->all());
+    }
+
+    public function test_spotlight_is_hidden_when_no_product_is_featured(): void
+    {
+        Product::query()->update(['is_featured' => false]);
+
+        $this->get('/')->assertOk()->assertDontSee('id="featured-product"', false)->assertDontSee('bib-hero__chip', false);
     }
 
     public function test_admin_can_add_edit_and_delete_a_product(): void

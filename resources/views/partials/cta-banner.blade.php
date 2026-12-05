@@ -1,4 +1,7 @@
 {{-- "Ready to grow?" band shown above the footer. Texts: Admin → Page content → Shared blocks. --}}
+@unless (($hideErpSpotlight ?? false) || request()->route('product')?->is_featured)
+   @include('partials.erp-spotlight')
+@endunless
 <!-- tp-cta-area-start -->
 <section class="bib-cta">
    <div class="container">

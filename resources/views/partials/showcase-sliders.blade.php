@@ -31,7 +31,7 @@
          @foreach ([false, true] as $copy)
             @foreach ($productSet as $i => $product)
                <div class="marquee__item" @if ($copy) aria-hidden="true" inert @endif>
-                  @include('partials.showcase-card', ['url' => route('products.show', $product), 'image' => $product->imageUrl(), 'name' => $product->name, 'badge' => $product->category])
+                  @include('partials.showcase-card', ['url' => route('products.show', $product), 'image' => $product->imageUrl(), 'name' => $product->name, 'badge' => $product->is_featured ? '★ Featured' : $product->category])
                </div>
             @endforeach
          @endforeach

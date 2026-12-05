@@ -46,6 +46,8 @@
           </div>
           <!-- breadcrumb-area-end -->
 
+          @include('partials.erp-spotlight')
+
           <!-- products-area-start -->
           <div class="product-area pt-100 pb-90">
              <div class="container">
@@ -69,7 +71,7 @@
           </div>
           <!-- products-area-end -->
 
-          @include('partials.cta-banner')
+          @include('partials.cta-banner', ['hideErpSpotlight' => true])
 
 
           </main>

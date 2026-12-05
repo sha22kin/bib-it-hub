@@ -69,6 +69,7 @@
                                </ul>
                             </div>
                          </div>
+                         @include('partials.erp-promo')
                          <div class="tp-service__dashboard mb-30" data-background="{{ asset('assets/img/service/sv-bg.jpg') }}">
                             <div class="tp-service__top-content">
                                <h3 class="tp-service__title-white">{{ $pc->html('service.sidebar.title') }}</h3>

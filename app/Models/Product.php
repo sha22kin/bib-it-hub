@@ -15,7 +15,7 @@ class Product extends Model
 
     protected $fillable = [
         'slug', 'name', 'category', 'tagline', 'summary', 'image', 'gallery_1', 'gallery_2',
-        'overview', 'features', 'modules', 'ideal_for', 'demo_url', 'sort_order', 'is_active',
+        'overview', 'features', 'modules', 'ideal_for', 'demo_url', 'sort_order', 'is_active', 'is_featured',
     ];
 
     protected $casts = [
@@ -23,6 +23,7 @@ class Product extends Model
         'modules' => 'array',
         'ideal_for' => 'array',
         'is_active' => 'boolean',
+        'is_featured' => 'boolean',
     ];
 
     public function scopeOrdered(Builder $query): Builder
@@ -33,6 +34,27 @@ class Product extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /** Only one product is featured: featuring one un-features the rest. */
+    protected static function booted(): void
+    {
+        static::saved(function (self $product) {
+            if ($product->is_featured && ($product->wasRecentlyCreated || $product->wasChanged('is_featured'))) {
+                static::query()->whereKeyNot($product->getKey())->where('is_featured', true)->update(['is_featured' => false]);
+            }
+        });
+    }
+
+    public function scopeFeatured(Builder $query): Builder
+    {
+        return $query->where('is_featured', true);
+    }
+
+    /** The highlighted product (Garments ERP), shown in the header, home, footer and page banners. Once per request. */
+    public static function spotlight(): ?self
+    {
+        return once(fn () => static::active()->featured()->ordered()->first());
     }
 
     public function imageUrl(): string

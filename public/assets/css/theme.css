@@ -312,3 +312,67 @@ p { color: var(--bib-text); }
 @media (prefers-reduced-motion: reduce) {
   .bib-btn, .bib-service, .bib-work, .bib-work__img img, .bib-tech__item img { transition: none; }
 }
+
+/* ---------- Featured product spotlight (Garments ERP) ---------- */
+.bib-erp { position: relative; overflow: hidden; padding: 100px 0 80px; color: #fff;
+  background: radial-gradient(circle at 85% 20%, rgba(139, 108, 250, .55), transparent 45%), linear-gradient(135deg, #1F2471 0%, #2B2190 55%, #5B3FE0 100%); }
+.bib-erp__glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.bib-erp__glow--1 { width: 420px; height: 420px; left: -160px; bottom: -200px; background: rgba(255, 255, 255, .06); }
+.bib-erp__glow--2 { width: 180px; height: 180px; right: 6%; top: -70px; border: 30px solid rgba(255, 255, 255, .06); }
+.bib-erp .container { position: relative; z-index: 1; }
+.bib-erp__badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 30px; margin-bottom: 18px;
+  background: linear-gradient(90deg, #FFB800, #FF8A00); color: #1F2471; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(255, 160, 0, .35); }
+.bib-erp__title { color: #fff; font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+.bib-erp__tagline { color: #FFD166; font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.bib-erp__text { color: rgba(255, 255, 255, .82); font-size: 17px; line-height: 1.7; margin-bottom: 22px; }
+.bib-erp__features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 0 0 30px; padding: 0; list-style: none; }
+.bib-erp__features li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 15.5px; color: #fff; }
+.bib-erp__features i { flex: 0 0 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--bib-primary); font-size: 10px; margin-top: 1px; }
+.bib-erp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
+.bib-erp__ghost { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; font-size: 16px; }
+.bib-erp__ghost i { font-size: 26px; color: #FFD166; }
+.bib-erp__ghost:hover { color: #FFD166; }
+.bib-erp__visual { position: relative; padding: 20px 10px 30px; }
+.bib-erp__img { width: 100%; border-radius: 22px; box-shadow: 0 30px 60px rgba(6, 4, 40, .45); border: 6px solid rgba(255, 255, 255, .12); }
+.bib-erp__float { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px;
+  background: #fff; color: var(--bib-navy); font-size: 14px; font-weight: 700; box-shadow: 0 14px 30px rgba(6, 4, 40, .25); white-space: nowrap; }
+.bib-erp__float i { color: var(--bib-primary); }
+.bib-erp__float--1 { top: 0; right: -6px; }
+.bib-erp__float--2 { bottom: 8px; left: -14px; }
+.bib-erp__float--3 { bottom: 34%; right: -18px; }
+.bib-erp__modules { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.bib-erp__modules-label { color: #FFD166; font-weight: 700; margin-right: 6px; }
+.bib-erp__chip { padding: 7px 14px; border-radius: 30px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 14px; font-weight: 600; }
+@media (max-width: 991px) {
+  .bib-erp { padding: 70px 0 60px; }
+  .bib-erp__title { font-size: 40px; }
+}
+@media (max-width: 575px) {
+  .bib-erp__title { font-size: 34px; }
+  .bib-erp__features { grid-template-columns: 1fr; }
+  .bib-erp__float { font-size: 12px; padding: 8px 12px; }
+  .bib-erp__float--1 { right: 0; } .bib-erp__float--2 { left: 0; } .bib-erp__float--3 { display: none; }
+}
+
+/* hero chip, nav badge, sidebar card, product-card ribbon */
+.bib-hero__chip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 6px 16px 6px 6px; border-radius: 30px;
+  background: #fff; border: 1px solid var(--bib-border); box-shadow: var(--bib-shadow); color: var(--bib-navy); font-size: 14.5px; font-weight: 600; }
+.bib-hero__chip b { padding: 4px 10px; border-radius: 20px; background: linear-gradient(90deg, #FFB800, #FF8A00); color: #1F2471; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.bib-hero__chip i { color: var(--bib-primary); }
+.bib-hero__chip:hover { color: var(--bib-primary); }
+.bib-hot { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 10px; background: linear-gradient(90deg, #FFB800, #FF8A00); color: #1F2471;
+  font-size: 10px; font-weight: 800; line-height: 1.4; letter-spacing: .5px; text-transform: uppercase; vertical-align: middle; }
+.bib-erp-card { display: block; padding: 26px; border-radius: 18px; color: #fff; text-align: left;
+  background: radial-gradient(circle at 90% 10%, rgba(139, 108, 250, .6), transparent 50%), linear-gradient(135deg, #1F2471, #5B3FE0); box-shadow: var(--bib-shadow-lg); }
+.bib-erp-card .bib-erp__badge { margin-bottom: 14px; font-size: 11px; padding: 5px 12px; }
+.bib-erp-card img { width: 100%; border-radius: 12px; margin-bottom: 16px; }
+.bib-erp-card h4 { color: #fff; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+.bib-erp-card p { color: rgba(255, 255, 255, .82); margin-bottom: 14px; }
+.bib-erp-card__more { color: #FFD166; font-weight: 700; }
+.bib-erp-card:hover { color: #fff; }
+.product-card { position: relative; }
+.product-card--featured { outline: 3px solid #FFB800; outline-offset: -3px; }
+.product-card__hot { position: absolute; top: 14px; right: 14px; z-index: 2; padding: 5px 12px; border-radius: 20px;
+  background: linear-gradient(90deg, #FFB800, #FF8A00); color: #1F2471; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }

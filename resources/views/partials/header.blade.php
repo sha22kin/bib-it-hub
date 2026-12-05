@@ -1,5 +1,8 @@
 {{-- Site header, used on every page (white bar, fixed to the top). --}}
-@php $menuServices = \App\Models\Service::active()->ordered()->get(['slug', 'category']); @endphp
+@php
+   $menuServices = \App\Models\Service::active()->ordered()->get(['slug', 'category']);
+   $menuProducts = \App\Models\Product::active()->ordered()->get(['slug', 'name', 'is_featured']);
+@endphp
 <header>
    <div id="header-sticky" class="bib-header">
       <div class="container">
@@ -19,7 +22,16 @@
                      </ul>
                      @endif
                   </li>
-                  <li{!! request()->routeIs('products', 'products.show') ? ' class="active"' : '' !!}><a href="{{ route('products') }}">Products </a></li>
+                  <li @class(['has-dropdown', 'active' => request()->routeIs('products', 'products.show')])>
+                     <a href="{{ route('products') }}">Products </a>
+                     @if ($menuProducts->isNotEmpty())
+                     <ul class="submenu">
+                        @foreach ($menuProducts as $menuProduct)
+                           <li><a href="{{ route('products.show', $menuProduct) }}">{{ $menuProduct->name }}@if ($menuProduct->is_featured)<span class="bib-hot">Hot</span>@endif </a></li>
+                        @endforeach
+                     </ul>
+                     @endif
+                  </li>
                   <li{!! request()->routeIs('project', 'project.show') ? ' class="active"' : '' !!}><a href="{{ route('project') }}">Projects </a></li>
                   <li @class(['has-dropdown', 'active' => request()->routeIs('about', 'team', 'team.show')])>
                      <a href="{{ route('about') }}">About </a>

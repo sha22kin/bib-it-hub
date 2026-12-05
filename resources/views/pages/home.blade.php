@@ -32,6 +32,9 @@
                    <div class="container">
                       <div class="row align-items-center g-5">
                          <div class="col-lg-6">
+                            @if ($spotlight = \App\Models\Product::spotlight())
+                               <a class="bib-hero__chip" href="{{ route('products.show', $spotlight) }}"><b>New</b> {{ $spotlight->name }} — {{ $spotlight->tagline }} <i class="far fa-arrow-right"></i></a>
+                            @endif
                             <span class="bib-eyebrow">{{ $pc->text('home.hero.subtitle') }}</span>
                             <h1 class="bib-hero__title">{{ $oneLine('home.hero.title') }}</h1>
                             <p class="bib-hero__text">{{ $pc->text('home.hero.text') }}</p>
@@ -65,6 +68,9 @@
                       </div>
                    </div>
                 </section>
+
+                <!-- featured product: Garments ERP -->
+                @include('partials.erp-spotlight')
 
                 <!-- services -->
                 <section class="bib-section">

@@ -36,6 +36,9 @@
                   <li><a href="{{ route('home') }}">Home</a></li>
                   <li><a href="{{ route('about') }}">About Us</a></li>
                   <li><a href="{{ route('products') }}">Our Products</a></li>
+                  @if ($footerErp = \App\Models\Product::spotlight())
+                     <li><a href="{{ route('products.show', $footerErp) }}">{{ $footerErp->name }}<span class="bib-hot">Hot</span></a></li>
+                  @endif
                   <li><a href="{{ route('project') }}">Projects</a></li>
                   <li><a href="{{ route('blog') }}">Blog</a></li>
                   <li><a href="{{ route('contact') }}">Contact Us</a></li>
