@@ -79,6 +79,7 @@
                       </div>
                    </div>
                    <div class="row align-items-center">
+                      @if ($pc->text('about.company.video_url'))
                       <div class="col-xl-4">
                          @if ($pc->text('about.company.video_url'))
                          <div class="ab-company-video">
@@ -87,7 +88,8 @@
                          </div>
                          @endif
                       </div>
-                      <div class="col-xl-8">
+                      @endif
+                      <div class="{{ $pc->text('about.company.video_url') ? 'col-xl-8' : 'col-12' }}">
                          <div class="row">
                             @foreach (array_slice($pc->items('about.company.stats') ?: \App\Support\SiteFacts::all(), 0, 3) as $i => $stat)
                             <div class="col-md-4 col-sm-4 mb-40">
@@ -112,23 +114,7 @@
                 <div class="container">
                    <div class="row align-items-center">
                       <div class="col-xl-6 col-lg-6 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".2s">
-                         <div class="tp-about__img-wrapper text-center text-lg-end p-relative">
-                            <div class="tp-about__bg-shape">
-                               <img src="{{ asset('assets/img/about/about-bg-shape.png') }}" alt="" />
-                            </div>
-                            <div class="tp-about__main-img z-index">
-                               <img src="{{ asset('assets/img/about/about-2.jpg') }}" alt="" />
-                            </div>
-                            <div class="tp-about__sub-img-1 d-none d-sm-block z-index-3">
-                               <img src="{{ asset('assets/img/about/about-1.jpg') }}" alt="" />
-                            </div>
-                            <div class="tp-about__sub-img-2 d-none d-sm-block">
-                               <img src="{{ asset('assets/img/about/about-3.jpg') }}" alt="" />
-                            </div>
-                            <div class="tp-about__sub-img-3 d-none d-sm-block z-index-3">
-                               <img src="{{ asset('assets/img/about/about-5.png') }}" alt="" />
-                            </div>
-                         </div>
+                         <img class="bib-split__img" src="{{ asset('assets/img/bib/process.png') }}" alt="" loading="lazy" />
                       </div>
                       <div class="col-xl-6 col-lg-6 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".6s">
                          <div class="tp-about__right">
@@ -190,48 +176,29 @@
              <!-- tp-team-area-end -->
 
              <!-- tp-journey-area-start -->
-             <div class="journey-area p-relative fix">
-                <div class="journey-grey-bg grey-bg"></div>
+             @php $journey = $pc->items('about.timeline.items'); @endphp
+             @if ($journey)
+             <section class="bib-section bib-section--soft">
                 <div class="container">
-                   <div class="row">
-                      <div class="col-12">
-                         <div class="journey-section-box">
-                            <h5 class="inner-section-subtitle pb-10">{{ $pc->text('about.timeline.subtitle') }}</h5>
-                            <h3 class="ab-brand-title pb-0 mb-0">{{ $pc->text('about.timeline.title') }}</h3>
-                         </div>
+                   <div class="bib-head text-center">
+                      <span class="bib-tag">{{ $pc->text('about.timeline.subtitle') }}</span>
+                      <h2 class="bib-title">{{ $pc->text('about.timeline.title') }}</h2>
+                   </div>
+                   <div class="bib-timeline">
+                      @foreach ($journey as $i => $step)
+                      <div class="bib-timeline__item">
+                         <span class="bib-timeline__dot">{{ $i + 1 }}</span>
+                         <span class="bib-timeline__date">{{ $step['date'] }}</span>
+                         <h3>{{ str_replace("
+", ' ', $step['title']) }}</h3>
+                         <p>{{ str_replace("
+", ' ', $step['text']) }}</p>
                       </div>
+                      @endforeach
                    </div>
                 </div>
-                <div class="container-fluid g-0">
-                   <div class="row g-0">
-                      <div class="col-xl-12">
-                         <div class="journey-slider-wrapper">
-                            <div class="swiper-container journey-slider-active">
-                               <div class="swiper-wrapper">
-                                  @foreach ($pc->items('about.timeline.items') as $i => $step)
-                                  <div class="swiper-slide">
-                                     <div class="journey-slider-item p-relative">
-                                        <div class="journey-stroke-text">
-                                           <h2>{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</h2>
-                                        </div>
-                                        <div class="journey-slider-meta">
-                                        <span>{{ $step['date'] }}</span>
-                                        </div>
-                                        <div class="journey-slider-content">
-                                           <h4 class="journey-slider-title">{!! $pc->format($step['title']) !!}</h4>
-                                           <p>{!! $pc->format($step['text']) !!}</p>
-                                        </div>
-                                     </div>
-                                  </div>
-                                  @endforeach
-                               </div>
-                            </div>
-                            <div class="tp-scrollbar"></div>
-                         </div>
-                      </div>
-                   </div>
-                </div>
-             </div>
+             </section>
+             @endif
              <!-- tp-journey-area-end -->
 
              <!-- tp-job-area-start -->

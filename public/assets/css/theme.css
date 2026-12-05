@@ -616,3 +616,64 @@ main .tp-service__dashboard { border-radius: 18px; overflow: hidden; background:
 .bib-start:hover, .bib-start:focus-visible { color: #fff; background: linear-gradient(90deg, var(--bib-primary-dark), var(--bib-primary)); box-shadow: 0 14px 28px rgba(124, 92, 252, .4); transform: translateY(-2px); }
 .bib-start:hover i { transform: translateX(4px); }
 .bib-start:focus-visible { outline: 3px solid var(--bib-soft); outline-offset: 2px; }
+
+/* ==========================================================================
+   Cleanup: no overlapping or leftover template decorations
+   ========================================================================== */
+/* page banners: no cartoon / clock / robot / floating shapes, compact height */
+.breadcrumb__img, .breadcrumb__sub-img, .breadcrumb__shape-1, .breadcrumb__shape-2, .about-shape-1, .about-shape-2 { display: none !important; }
+.breadcrumb__area { min-height: 0 !important; height: auto !important; clip-path: none !important; }
+.breadcrumb-height, .breadcrumb-height-3, .breadcrumb-ptb-3 { min-height: 0 !important; height: auto !important; }
+.breadcrumb__area .row > [class*="col-"]:first-child { flex: 0 0 100%; max-width: 100%; }
+
+/* blog details: dark title on the light banner, cover image below (not over) the title */
+.blog-details-banner-title { color: var(--bib-navy) !important; font-size: 46px !important; padding-bottom: 18px; }
+.blog-details-title-box span { display: inline-block; margin-bottom: 14px; padding: 4px 14px; border-radius: 20px; background: var(--bib-soft); color: var(--bib-primary) !important; font-weight: 700; font-size: 14px; }
+.blog-details-banner .tp-blog-author-info h5 { color: var(--bib-navy) !important; line-height: 1.3; }
+.blog-details-banner .tp-blog-author-info span { color: var(--bib-text) !important; line-height: 1.4; }
+.blog-details-social-box a { color: var(--bib-primary) !important; border-color: var(--bib-border) !important; background: #fff; }
+.blog-details-big-img { margin-top: 30px !important; position: static !important; }
+.blog-details-img-area.mb-80 { margin-bottom: 40px !important; }
+@media (max-width: 767px) { .blog-details-banner-title { font-size: 30px !important; } }
+
+/* blog featured slider: text stays on the left, image icon on the right */
+.blog-grid-slider-wrapper { max-width: 58%; }
+.blog-grid-slider-bg { position: relative; }
+.blog-grid-slider-bg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(20, 16, 70, .55), rgba(20, 16, 70, 0) 65%); }
+.blog-grid-slider-wrapper { position: relative; z-index: 1; }
+@media (max-width: 767px) { .blog-grid-slider-wrapper { max-width: 100%; } .blog-grid-slider-bg::before { background: rgba(20, 16, 70, .55); } }
+
+/* service details sidebar: no template dashboard picture, clean category list */
+.tp-service__dashdboard-sm-img { display: none !important; }
+.tp-service__dashboard { min-height: 0 !important; padding-bottom: 10px; }
+.sv-details-category-list ul { list-style: none; padding: 0; margin: 0; }
+.sv-details-category-list li { list-style: none; margin-bottom: 8px; }
+.sv-details-category-list li::before, .sv-details-category-list li::marker { content: none !important; display: none !important; }
+.sv-details-category-list li a { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-radius: 10px; background: #fff; border: 1px solid var(--bib-border); color: var(--bib-navy); font-weight: 600; transform: none !important; box-shadow: none !important; }
+.sv-details-category-list li a::before, .sv-details-category-list li a span::before { content: none !important; display: none !important; }
+.sv-details-category-list li.active a, .sv-details-category-list li a:hover { background: var(--bib-primary); border-color: var(--bib-primary); color: #fff; }
+.sv-details-category { background: var(--bib-lavender) !important; border-radius: 16px; padding: 24px !important; }
+
+/* Garments ERP picture: tags sit on the corners, nothing covers the dashboard */
+.bib-erp__float--3 { display: none; }
+.bib-erp__float--1 { top: -6px; right: -10px; }
+.bib-erp__float--2 { bottom: 4px; left: -14px; }
+
+/* back-to-top: small round brand button instead of the black square */
+.scroll-top { width: 46px !important; height: 46px !important; line-height: 46px !important; border-radius: 50% !important; background: var(--bib-primary) !important; color: #fff !important;
+  box-shadow: 0 10px 22px rgba(124, 92, 252, .35) !important; right: 24px !important; bottom: 24px !important; font-size: 16px !important; }
+.scroll-top:hover { background: var(--bib-primary-dark) !important; }
+
+/* about: timeline */
+.bib-timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.bib-timeline::before { content: ""; position: absolute; left: 5%; right: 5%; top: 22px; height: 2px; z-index: 0; background: repeating-linear-gradient(90deg, var(--bib-primary) 0 8px, transparent 8px 14px); opacity: .45; }
+.bib-timeline__item { position: relative; margin-top: 22px; padding: 38px 20px 22px; border-radius: 16px; background: #fff; border: 1px solid var(--bib-border); box-shadow: 0 6px 18px rgba(44, 26, 140, .05); text-align: center; }
+.bib-timeline__dot { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bib-primary); color: #fff; font-weight: 800; box-shadow: 0 0 0 6px var(--bib-lavender); }
+.bib-timeline__date { display: block; margin-bottom: 6px; color: var(--bib-primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.bib-timeline__item h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.bib-timeline__item p { font-size: 14.5px; line-height: 1.65; margin: 0; }
+@media (max-width: 1199px) { .bib-timeline { grid-template-columns: repeat(3, 1fr); row-gap: 40px; } .bib-timeline::before { display: none; } }
+@media (max-width: 767px) { .bib-timeline { grid-template-columns: 1fr; } }
+.blog-details-social-box { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-left: 0 !important; }
+.blog-details-social-box a { margin: 0 !important; }
