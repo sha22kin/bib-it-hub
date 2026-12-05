@@ -46,9 +46,9 @@
             </nav>
 
             <div class="bib-header__right">
-               <a class="bib-quote d-none d-md-inline-flex" href="{{ route('contact') }}">
-                  <span class="bib-quote__icon"><i class="far fa-angle-right"></i></span>
-                  <span>Get A Quote</span>
+               <a class="bib-start d-none d-md-inline-flex" href="{{ route('contact') }}">
+                  <span>Get Started</span>
+                  <i class="far fa-arrow-right"></i>
                </a>
                <a class="bib-header__bar tp-menu-bar d-lg-none" href="#" aria-label="Menu"><i class="fal fa-bars"></i></a>
             </div>

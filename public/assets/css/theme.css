@@ -608,3 +608,11 @@ main .tp-service__dashboard { border-radius: 18px; overflow: hidden; background:
   .bib-service p { display: none; }
   .bib-service__more { font-size: 13px; }
 }
+/* header "Get Started" button */
+.bib-start { align-items: center; gap: 10px; height: 46px; padding: 0 24px; border-radius: 30px; white-space: nowrap;
+  background: linear-gradient(90deg, var(--bib-primary), #9B7BFF); color: #fff; font-weight: 700; font-size: 15.5px;
+  box-shadow: 0 10px 22px rgba(124, 92, 252, .3); transition: transform .25s, box-shadow .25s, background .25s; }
+.bib-start i { font-size: 14px; transition: transform .25s; }
+.bib-start:hover, .bib-start:focus-visible { color: #fff; background: linear-gradient(90deg, var(--bib-primary-dark), var(--bib-primary)); box-shadow: 0 14px 28px rgba(124, 92, 252, .4); transform: translateY(-2px); }
+.bib-start:hover i { transform: translateX(4px); }
+.bib-start:focus-visible { outline: 3px solid var(--bib-soft); outline-offset: 2px; }
