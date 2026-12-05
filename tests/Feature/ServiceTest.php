@@ -63,7 +63,7 @@ class ServiceTest extends TestCase
 
     public function test_old_service_details_link_opens_first_service(): void
     {
-        $this->get('/service-details')->assertRedirect('/service/e-commerce-development');
+        $this->get('/service-details')->assertRedirect('/service/garments-erp-development');
     }
 
     public function test_service_is_in_main_menu(): void

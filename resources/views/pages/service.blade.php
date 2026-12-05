@@ -58,17 +58,6 @@
              <!-- tp-service-area-strat -->
              <div class="tp-service-area pb-120 z-index">
                 <div class="container">
-                   <div class="row">
-                      <div class="col-xl-12">
-                         <div class="tp-service-section-wrapper mb-60 d-flex justify-content-between align-items-end">
-                            <h3 class="tp-section-title tp-title-anim">{{ $pc->html('service.list.title') }}</h3>
-                               <a class="tp-btn-inner tp-btn-hover alt-color-black wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".3s" href="{{ route('contact') }}">
-                                  <span>{{ $pc->text('service.list.button') }}</span>
-                                  <b></b>
-                               </a>
-                         </div>
-                      </div>
-                   </div>
                    <div class="row justify-content-center">
                       @foreach ($services as $service)
                          @include('partials.service-card')

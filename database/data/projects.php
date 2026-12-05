@@ -8,6 +8,23 @@
 
 return [
     [
+        'slug' => 'garments-erp-system',
+        'title' => 'Garments ERP System',
+        'category' => 'Garments ERP',
+        'image' => 'assets/img/products/garments-erp.jpg',
+        'gallery_1' => 'assets/img/products/garments-erp-2.jpg',
+        'gallery_2' => 'assets/img/products/garments-erp-3.jpg',
+        'summary' => 'An ERP for a garments factory covering orders, production, inventory and accounts.',
+        'overview' => "A garments factory was tracking buyer orders, materials and production in separate Excel files. We built a web-based ERP that connects merchandising, store, production and accounts in one system.\n\nManagers see live production and stock reports, and every department works from the same up-to-date data.",
+        'points' => [
+            'Buyer orders, styles and costing',
+            'Fabric and accessories inventory with purchase requests',
+            'Line-wise daily production tracking',
+            'Accounts, payroll and management dashboards',
+        ],
+        'solution' => 'Reports that once took days to prepare are now available instantly, material shortages are spotted early, and management can follow every order from booking to shipment.',
+    ],
+    [
         'slug' => 'fashion-ecommerce-store',
         'title' => 'Fashion E-commerce Store',
         'category' => 'E-Commerce',
@@ -48,20 +65,6 @@ return [
             'Admin dashboard for doctors and daily serials',
         ],
         'solution' => 'Waiting rooms are calmer, missed appointments are fewer thanks to reminders, and reception staff no longer spend the whole day on the phone.',
-    ],
-    [
-        'slug' => 'garments-erp-system',
-        'title' => 'Garments ERP System',
-        'category' => 'Software',
-        'summary' => 'An ERP for a garments factory covering orders, production, inventory and accounts.',
-        'overview' => "A garments factory was tracking buyer orders, materials and production in separate Excel files. We built a web-based ERP that connects merchandising, store, production and accounts in one system.\n\nManagers see live production and stock reports, and every department works from the same up-to-date data.",
-        'points' => [
-            'Buyer orders, styles and costing',
-            'Fabric and accessories inventory with purchase requests',
-            'Line-wise daily production tracking',
-            'Accounts, payroll and management dashboards',
-        ],
-        'solution' => 'Reports that once took days to prepare are now available instantly, material shortages are spotted early, and management can follow every order from booking to shipment.',
     ],
     [
         'slug' => 'school-management-portal',

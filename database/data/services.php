@@ -9,6 +9,25 @@
 
 $services = [
     [
+        'category' => 'Garments ERP Development',
+        'image' => 'assets/img/products/garments-erp.jpg',
+        'title' => "ERP Software Built for\nGarments Factories",
+        'icon' => 'database',
+        'overview' => "Run your whole factory from one system. Our Garments ERP connects merchandising, store, production, commercial, HR & payroll and accounts, so every department works from the same up-to-date data — from buyer order to shipment.\n\nWe set it up around the way your factory already works, move your existing data, train your team floor by floor and stay with you after go-live.",
+        'features' => [
+            ['title' => 'Order & Merchandising:', 'text' => 'Buyer, style, PO and TNA calendar in one place.'],
+            ['title' => 'Store & Inventory:', 'text' => 'Fabric, yarn and trims received, issued and in stock.'],
+            ['title' => 'Production Tracking:', 'text' => 'Cutting, sewing and finishing output, line by line.'],
+            ['title' => 'Commercial & Payroll:', 'text' => 'Export LC, BTB LC, piece-rate wages and overtime.'],
+        ],
+        'challenge' => "Excel sheets, phone calls and WhatsApp groups work for a small unit, but not for a growing factory. The same data is typed again and again, materials arrive late and nobody is sure how many pieces are really finished. One shared ERP removes the guesswork and gives owners live reports instead of waiting for them.",
+        'faqs' => [
+            ['question' => 'Can the ERP be changed to match our factory?', 'answer' => 'Yes. We start from our ready Garments ERP and adjust modules, reports and approval steps to the way your factory works.'],
+            ['question' => 'Do we have to start with every module?', 'answer' => 'No. Most factories start with merchandising, store and production, then add commercial, HR and accounts step by step.'],
+            ['question' => 'Can supervisors enter production from the floor?', 'answer' => 'Yes, hourly line-wise production can be entered from a phone or tablet.'],
+        ],
+    ],
+    [
         'category' => 'E-Commerce Development',
         'image' => 'assets/img/services/e-commerce-development.jpg',
         'title' => "Online Stores That\nSell Day and Night",

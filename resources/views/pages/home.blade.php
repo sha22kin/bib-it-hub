@@ -10,7 +10,7 @@
    $colors = ['#FF9F43', '#7C5CFC', '#22C58C', '#F43F80', '#38BDF8', '#F59E0B', '#8B5CF6', '#14B8A6'];
    $serviceIcon = function ($name) {
        $name = strtolower($name);
-       foreach (['commerce' => 'fa-shopping-cart', 'website' => 'fa-laptop-code', 'software' => 'fa-code', 'mobile' => 'fa-mobile-alt', 'ui' => 'fa-pencil-ruler', 'marketing' => 'fa-bullhorn', 'seo' => 'fa-search'] as $k => $icon) {
+       foreach (['erp' => 'fa-industry', 'commerce' => 'fa-shopping-cart', 'website' => 'fa-laptop-code', 'software' => 'fa-code', 'mobile' => 'fa-mobile-alt', 'ui' => 'fa-pencil-ruler', 'marketing' => 'fa-bullhorn', 'seo' => 'fa-search'] as $k => $icon) {
            if (str_contains($name, $k)) return $icon;
        }
        return 'fa-cogs';
@@ -90,7 +90,7 @@
                       </div>
                       <div class="row g-4 justify-content-center">
                          @foreach ($homeServices as $i => $service)
-                         <div class="col-lg-4 col-md-6 col-6">
+                         <div class="col-xl-3 col-lg-4 col-md-6 col-6">
                             <a class="bib-service" href="{{ route('service.show', $service) }}">
                                <span class="bib-service__icon" style="--c: {{ $colors[$i % 8] }}"><i class="fas {{ $serviceIcon($service->category) }}"></i></span>
                                <h3 class="bib-service__title">{{ $service->category }}</h3>
@@ -105,10 +105,9 @@
 
                 @include('partials.industries', ['mode' => 'tabs'])
 
-                @include('partials.showcase-sliders')
 
                 <!-- about / why us -->
-                <section class="bib-section bib-section--soft">
+                <section class="bib-section">
                    <div class="container">
                       <div class="row align-items-center g-5">
                          <div class="col-lg-6 order-lg-1 order-2">

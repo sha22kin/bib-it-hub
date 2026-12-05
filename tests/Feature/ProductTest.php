@@ -62,16 +62,17 @@ class ProductTest extends TestCase
         $this->get('/products/nope')->assertNotFound();
     }
 
-    public function test_home_shows_product_and_service_sliders(): void
+    public function test_home_lists_services_once_with_garments_erp_first(): void
     {
         $this->seed(\Database\Seeders\ServiceSeeder::class);
 
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('marquee marquee--left', $html);   // products: right → left
-        $this->assertStringContainsString('marquee marquee--right', $html);  // services: left → right
-        $this->assertStringContainsString(route('products.show', 'smart-erp'), $html);
+        $this->assertStringNotContainsString('marquee marquee--left', $html); // no duplicate product/service sliders
         $this->assertStringContainsString(route('service.show', 'seo-services'), $html);
-        $this->assertStringContainsString('aria-hidden="true" inert', $html); // second copy for the loop is hidden from screen readers
+        $this->assertLessThan(
+            strpos($html, route('service.show', 'e-commerce-development')),
+            strpos($html, route('service.show', 'garments-erp-development'))
+        );
     }
 
     public function test_products_are_in_the_menu(): void

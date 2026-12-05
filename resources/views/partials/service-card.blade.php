@@ -1,7 +1,7 @@
 {{-- One service card: Services page grid, or $bare = true for the home slider. Icon: uploaded icon image, else a Font Awesome icon picked by name. --}}
 @php
     $faIcons = [
-        'commerce' => 'fa-shopping-cart', 'website' => 'fa-laptop-code', 'web' => 'fa-laptop-code',
+        'erp' => 'fa-industry', 'commerce' => 'fa-shopping-cart', 'website' => 'fa-laptop-code', 'web' => 'fa-laptop-code',
         'software' => 'fa-code', 'mobile' => 'fa-mobile-alt', 'app' => 'fa-mobile-alt',
         'ui' => 'fa-pencil-ruler', 'design' => 'fa-pencil-ruler', 'marketing' => 'fa-bullhorn',
         'seo' => 'fa-search', 'cloud' => 'fa-cloud', 'support' => 'fa-headset',

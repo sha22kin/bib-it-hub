@@ -7,6 +7,25 @@
 */
 
 return [
+    'Garments ERP Development' => [
+        'deliverables' => [
+            'Garments ERP set up for your factory and users',
+            'Merchandising, TNA, costing and BOM',
+            'Store, inventory and purchase requisitions',
+            'Line-wise cutting, sewing and finishing production',
+            'Commercial: PI, export LC, BTB LC and shipping documents',
+            'HR, attendance, piece-rate payroll and compliance reports',
+            'Accounts and owner dashboard',
+            'Data migration, floor-by-floor training and support',
+        ],
+        'process' => [
+            ['title' => 'Factory Study', 'text' => 'We visit your factory and map how orders, materials and production move today.'],
+            ['title' => 'Set Up & Adjust', 'text' => 'We configure the modules, reports and approvals around your process.'],
+            ['title' => 'Data & Training', 'text' => 'We move your existing data and train each department on the floor.'],
+            ['title' => 'Go Live & Support', 'text' => 'Start module by module, with our team beside you after launch.'],
+        ],
+        'technologies' => ['Laravel', 'PHP', 'MySQL', 'Vue.js', 'REST API', 'Android', 'Cloud / Local Server'],
+    ],
     'E-Commerce Development' => [
         'deliverables' => [
             'Custom storefront design for your brand',
